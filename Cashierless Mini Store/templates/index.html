@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero card">
+  <h1>Pick it. Leave. We bill automatically.</h1>
+  <p>Show a product to the camera, it lands in your digital basket. No cashier, no queue.</p>
+  <a class="btn" href="{{ url_for('login') }}">Start Shopping</a>
+  <a class="btn ghost" href="{{ url_for('admin.login') }}">Admin Login</a>
+</section>
+{% endblock %}

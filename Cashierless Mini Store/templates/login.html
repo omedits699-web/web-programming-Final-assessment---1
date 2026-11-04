@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Start Session{% endblock %}
+{% block content %}
+<form class="card narrow" method="post">
+  <h2>Start your session</h2>
+  <label>Your name or card ID</label>
+  <input name="name" placeholder="e.g. Omar" autofocus>
+  <button class="btn" type="submit">Enter Store</button>
+</form>
+{% endblock %}

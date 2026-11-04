@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Cashierless Mini Store{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  {% block head %}{% endblock %}
+</head>
+<body>
+  <header class="nav">
+    <a class="brand" href="{{ url_for('index') }}">🛒 Cashierless Mini Store</a>
+    <nav>
+      {% if session.sid %}
+        <span class="chip">👤 {{ session.customer }}</span>
+        <a href="{{ url_for('customer') }}">Shop</a>
+        <a href="{{ url_for('basket_page') }}">Basket</a>
+        <a href="{{ url_for('logout') }}">Exit</a>
+      {% endif %}
+      <a href="{{ url_for('admin.dashboard') }}">Admin</a>
+    </nav>
+  </header>
+  <main>{% block content %}{% endblock %}</main>
+  <div id="toast"></div>
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

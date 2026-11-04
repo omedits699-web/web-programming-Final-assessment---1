@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Checkout{% endblock %}
+{% block content %}
+<section class="card" id="checkoutBox">
+  <h2>Confirm &amp; Pay</h2>
+  <table><thead><tr><th>Item</th><th>Qty</th><th>Price</th><th></th></tr></thead>
+    <tbody id="basketBody" data-readonly="1"></tbody></table>
+  <p class="total">Total: <b id="basketTotal">Rs 0.00</b></p>
+  <a class="btn ghost" href="{{ url_for('customer') }}">← Back</a>
+  <button class="btn" id="payBtn">Pay Now</button>
+</section>
+<section class="card receipt" id="receipt" hidden></section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/basket.js') }}"></script>{% endblock %}

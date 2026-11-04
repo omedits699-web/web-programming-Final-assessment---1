@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Shop{% endblock %}
+{% block content %}
+<div class="grid">
+  <section class="card">
+    <h2>Camera <span id="modeLabel" class="chip">Add mode</span></h2>
+    <img class="video" src="{{ url_for('video_feed') }}" alt="Live camera">
+    <label class="switch"><input type="checkbox" id="removeMode"> Remove mode (show item to remove it)</label>
+  </section>
+  <section class="card">
+    <h2>Your Basket</h2>
+    <table><thead><tr><th>Item</th><th>Qty</th><th>Price</th><th></th></tr></thead>
+      <tbody id="basketBody"></tbody></table>
+    <p class="total">Total: <b id="basketTotal">Rs 0.00</b></p>
+    <a class="btn" href="{{ url_for('checkout_page') }}">Checkout →</a>
+  </section>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/basket.js') }}"></script>
+<script src="{{ url_for('static', filename='js/camera_detection.js') }}"></script>
+{% endblock %}
